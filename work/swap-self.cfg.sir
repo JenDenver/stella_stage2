@@ -1,0 +1,29 @@
+stella-ir 1 cfg "stella-ir-base-v1";
+export @swap2;
+function @swap2(%a: i64, %b: i64, %count: i64) -> i64 {
+  locals (%x: i64, %y: i64, %left: i64, %next: i64, %more: bool, %answer: i64, %tmp_1: i64, %tmp_2: i64, %tmp_3: i64, %tmp_4: i64, %tmp_5: i64, %tmp_6: i64);
+  entry ^entry;
+  ^entry:
+    [%tmp_1: i64] = copy(%a);
+    [%tmp_2: i64] = copy(%b);
+    [%tmp_3: i64] = copy(%count);
+    [%x: i64] = copy(%tmp_1);
+    [%y: i64] = copy(%tmp_2);
+    [%left: i64] = copy(%tmp_3);
+    jump ^loop;
+  ^loop:
+    [%next: i64] = sub(%left, 1);
+    [%more: bool] = gt(%next, 0);
+    branch %more, ^edge_1, ^done;
+  ^done:
+    [%answer: i64] = sub(%x, %y);
+    return %answer;
+  ^edge_1:
+    [%tmp_4: i64] = copy(%y);
+    [%tmp_5: i64] = copy(%x);
+    [%tmp_6: i64] = copy(%next);
+    [%x: i64] = copy(%tmp_4);
+    [%y: i64] = copy(%tmp_5);
+    [%left: i64] = copy(%tmp_6);
+    jump ^loop;
+}

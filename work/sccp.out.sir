@@ -1,0 +1,21 @@
+stella-ir 1 ssa "stella-ir-base-v1";
+export @sccp;
+function @sccp(%x: i64) -> i64 {
+  entry ^start;
+  ^start:
+    jump ^loop;
+  ^loop:
+    %i: i64 = phi {^start: 0, ^body: %i2};
+    [%c: bool] = lt(%i, %x);
+    branch %c, ^body, ^exit;
+  ^body:
+    [%i2: i64] = add(%i, 1);
+    jump ^loop;
+  ^exit:
+    jump ^good;
+  ^good:
+    jump ^done;
+  ^done:
+    %r: i64 = phi {^good: %i};
+    return %r;
+}

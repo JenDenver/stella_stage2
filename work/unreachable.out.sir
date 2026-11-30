@@ -1,0 +1,23 @@
+stella-ir 1 cfg "stella-ir-base-v1";
+export @sign;
+function @sign(%x: i64) -> i64 {
+  locals (%r: i64, %c: bool);
+  entry ^start;
+  ^start:
+    [%c: bool] = lt(%x, 0);
+    branch %c, ^neg, ^check;
+  ^check:
+    [%c: bool] = eq(%x, 0);
+    branch %c, ^zero, ^pos;
+  ^neg:
+    [%r: i64] = copy(-1);
+    jump ^done;
+  ^zero:
+    [%r: i64] = copy(0);
+    jump ^done;
+  ^pos:
+    [%r: i64] = copy(1);
+    jump ^done;
+  ^done:
+    return %r;
+}

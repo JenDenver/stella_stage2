@@ -1,0 +1,33 @@
+stella-ir 1 ssa "stella-ir-base-v1";
+export @nested;
+function @nested(%n: i64) -> i64 {
+  entry ^start;
+  ^start:
+    [%i_1: i64] = copy(0);
+    [%s_1: i64] = copy(0);
+    jump ^outer;
+  ^outer:
+    %i_2: i64 = phi {^start: %i_1, ^outer_next: %i_3};
+    %s_2: i64 = phi {^start: %s_1, ^outer_next: %s_3};
+    [%c_2: bool] = lt(%i_2, %n);
+    branch %c_2, ^inner_init, ^done;
+  ^inner_init:
+    [%j_2: i64] = copy(0);
+    jump ^inner;
+  ^inner:
+    %j_3: i64 = phi {^inner_init: %j_2, ^inner_body: %j_4};
+    %s_3: i64 = phi {^inner_init: %s_2, ^inner_body: %s_4};
+    %c_3: bool = phi {^inner_init: %c_2, ^inner_body: %c_4};
+    [%c_4: bool] = lt(%j_3, %i_2);
+    branch %c_4, ^inner_body, ^outer_next;
+  ^inner_body:
+    [%t_3: i64] = mul(%i_2, %j_3);
+    [%s_4: i64] = add(%s_3, %t_3);
+    [%j_4: i64] = add(%j_3, 1);
+    jump ^inner;
+  ^outer_next:
+    [%i_3: i64] = add(%i_2, 1);
+    jump ^outer;
+  ^done:
+    return %s_2;
+}

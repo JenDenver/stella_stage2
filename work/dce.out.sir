@@ -1,0 +1,23 @@
+stella-ir 1 ssa "stella-ir-base-v1";
+export @dce;
+function @id(%v: i64) -> i64 {
+  entry ^b;
+  ^b:
+    return %v;
+}
+function @dce(%n: i64, %d: i64) -> i64 {
+  entry ^start;
+  ^start:
+    [%risky: i64] = div(%n, %d);
+    [%called: i64] = call @id(%n);
+    jump ^loop;
+  ^loop:
+    %i: i64 = phi {^start: 0, ^loop: %i2};
+    %s: i64 = phi {^start: 0, ^loop: %s2};
+    [%s2: i64] = add(%s, %i);
+    [%i2: i64] = add(%i, 1);
+    [%more: bool] = lt(%i2, %n);
+    branch %more, ^loop, ^done;
+  ^done:
+    return %s2;
+}

@@ -1,0 +1,12 @@
+stella-ir 1 ssa "stella-ir-base-v1";
+export @arith;
+function @arith(%boom: bool) -> i64 {
+  entry ^start;
+  ^start:
+    branch %boom, ^zero, ^ok;
+  ^zero:
+    [%e: i64] = div(5, 0);
+    return %e;
+  ^ok:
+    return -9223372036854775804;
+}
