@@ -1,0 +1,24 @@
+// SSA: folding at the i64 bounds; a division by zero must stay.
+stella-ir 1 ssa "stella-ir-base-v1";
+
+export @arith;
+
+function @arith(%boom: bool) -> i64 {
+  entry ^start;
+  ^start:
+    [%max: i64] = copy(9223372036854775807);
+    [%min: i64] = add(%max, 1);
+    [%q: i64] = div(%min, -1);
+    [%r: i64] = rem(%min, -1);
+    [%m: i64] = rem(-7, 2);
+    [%d: i64] = div(-7, 2);
+    [%t1: i64] = add(%q, %r);
+    [%t2: i64] = add(%m, %d);
+    [%t3: i64] = sub(%t1, %t2);
+    branch %boom, ^zero, ^ok;
+  ^zero:
+    [%e: i64] = div(5, 0);
+    return %e;
+  ^ok:
+    return %t3;
+}

@@ -1,0 +1,16 @@
+// SSA: a reachable phi has an input from an unreachable block.
+stella-ir 1 ssa "stella-ir-base-v1";
+
+export @f;
+
+function @f(%x: i64) -> i64 {
+  entry ^start;
+  ^start:
+    jump ^done;
+  ^dead:
+    [%y: i64] = add(%x, 1);
+    jump ^done;
+  ^done:
+    %r: i64 = phi {^start: %x, ^dead: %y};
+    return %r;
+}

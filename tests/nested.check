@@ -1,0 +1,3 @@
+mode: ssa dce
+- bool = phi
++ i64 = phi

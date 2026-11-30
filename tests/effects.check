@@ -1,0 +1,5 @@
+mode: pipeline-cfg
+- mul(
+- %again
++ call @noisy(
++ runtime "trace.emit"

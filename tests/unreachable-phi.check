@@ -1,0 +1,3 @@
+mode: dce
+- ^dead:
+- add(%x, 1)

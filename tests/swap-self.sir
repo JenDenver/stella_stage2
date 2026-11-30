@@ -1,0 +1,20 @@
+// SSA: swap on a self-loop edge, which is also a critical edge.
+stella-ir 1 ssa "stella-ir-base-v1";
+
+export @swap2;
+
+function @swap2(%a: i64, %b: i64, %count: i64) -> i64 {
+  entry ^entry;
+  ^entry:
+    jump ^loop;
+  ^loop:
+    %x: i64 = phi {^entry: %a, ^loop: %y};
+    %y: i64 = phi {^entry: %b, ^loop: %x};
+    %left: i64 = phi {^entry: %count, ^loop: %next};
+    [%next: i64] = sub(%left, 1);
+    [%more: bool] = gt(%next, 0);
+    branch %more, ^loop, ^done;
+  ^done:
+    [%answer: i64] = sub(%x, %y);
+    return %answer;
+}

@@ -1,0 +1,6 @@
+mode: sccp
+- ^bad:
+- %k
+- eq(
++ add(%i, 1)
++ jump ^good;

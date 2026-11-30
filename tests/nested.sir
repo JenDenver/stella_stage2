@@ -1,0 +1,32 @@
+// Nested loops: s = sum of i * j for 0 <= j < i < n.
+stella-ir 1 cfg "stella-ir-base-v1";
+
+export @nested;
+
+function @nested(%n: i64) -> i64 {
+  locals (%i: i64, %j: i64, %s: i64, %t: i64, %c: bool);
+  entry ^start;
+  ^start:
+    [%i: i64] = copy(0);
+    [%s: i64] = copy(0);
+    jump ^outer;
+  ^outer:
+    [%c: bool] = lt(%i, %n);
+    branch %c, ^inner_init, ^done;
+  ^inner_init:
+    [%j: i64] = copy(0);
+    jump ^inner;
+  ^inner:
+    [%c: bool] = lt(%j, %i);
+    branch %c, ^inner_body, ^outer_next;
+  ^inner_body:
+    [%t: i64] = mul(%i, %j);
+    [%s: i64] = add(%s, %t);
+    [%j: i64] = add(%j, 1);
+    jump ^inner;
+  ^outer_next:
+    [%i: i64] = add(%i, 1);
+    jump ^outer;
+  ^done:
+    return %s;
+}

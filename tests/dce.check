@@ -1,0 +1,8 @@
+mode: dce
+- mul(%n, 7)
+- div(%n, 2)
+- %c: i64 = phi
+- add(%c, 1)
++ div(%n, %d)
++ call @id(%n)
++ add(%s, %i)

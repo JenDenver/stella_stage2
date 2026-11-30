@@ -1,0 +1,18 @@
+// SSA: start -> done is a critical edge (start has two successors,
+// done has two predecessors), so its copy needs a new block.
+stella-ir 1 ssa "stella-ir-base-v1";
+
+export @abs;
+
+function @abs(%x: i64) -> i64 {
+  entry ^start;
+  ^start:
+    [%c: bool] = lt(%x, 0);
+    branch %c, ^neg, ^done;
+  ^neg:
+    [%m: i64] = sub(0, %x);
+    jump ^done;
+  ^done:
+    %r: i64 = phi {^start: %x, ^neg: %m};
+    return %r;
+}

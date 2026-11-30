@@ -1,0 +1,31 @@
+// SSA: CSE in a block, by dominance and as a cascade; the same sub(%x, %y)
+// in sibling branches and after the merge must stay.
+stella-ir 1 ssa "stella-ir-base-v1";
+
+export @cse;
+
+function @cse(%x: i64, %y: i64) -> i64 {
+  entry ^start;
+  ^start:
+    [%a: i64] = add(%x, %y);
+    [%b: i64] = add(%x, %y);
+    [%p: i64] = mul(%a, 2);
+    [%q: i64] = mul(%b, 2);
+    [%c: bool] = lt(%x, %y);
+    branch %c, ^left, ^right;
+  ^left:
+    [%l1: i64] = sub(%x, %y);
+    [%l2: i64] = add(%x, %y);
+    [%l: i64] = add(%l1, %l2);
+    jump ^join;
+  ^right:
+    [%r: i64] = sub(%x, %y);
+    jump ^join;
+  ^join:
+    %m: i64 = phi {^left: %l, ^right: %r};
+    [%s: i64] = sub(%x, %y);
+    [%t1: i64] = add(%p, %q);
+    [%t2: i64] = add(%t1, %m);
+    [%t3: i64] = add(%t2, %s);
+    return %t3;
+}

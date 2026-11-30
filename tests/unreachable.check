@@ -1,0 +1,4 @@
+mode: ssa
+- ^dead:
+- ^dead2:
++ i64 = phi

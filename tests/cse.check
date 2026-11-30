@@ -1,0 +1,9 @@
+mode: cse
+- %b: i64
+- %q: i64
+- %l2: i64
++ add(%p, %p)
++ add(%l1, %a)
++ [%r: i64] = sub(%x, %y);
++ [%s: i64] = sub(%x, %y);
++ [%l1: i64] = sub(%x, %y);

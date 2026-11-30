@@ -1,0 +1,26 @@
+// CFG: a call with an unused result and runtime events must stay;
+// the unused mul goes, the second add(%n, %n) is replaced by CSE.
+stella-ir 1 cfg "stella-ir-base-v1";
+
+export @effects;
+
+function @effects(%n: i64) -> i64 {
+  locals (%unused: i64, %kept: i64, %twice: i64, %again: i64);
+  entry ^start;
+  ^start:
+    [%unused: i64] = mul(%n, 3);
+    [%kept: i64] = call @noisy(%n);
+    [%twice: i64] = add(%n, %n);
+    [] = runtime "trace.emit"(%twice) {"label":"twice"};
+    [%again: i64] = add(%n, %n);
+    [] = runtime "trace.emit"(%again) {"label":"again"};
+    return %again;
+}
+
+function @noisy(%v: i64) -> i64 {
+  locals ();
+  entry ^b;
+  ^b:
+    [] = runtime "trace.emit"(%v) {"label":"noisy"};
+    return %v;
+}
